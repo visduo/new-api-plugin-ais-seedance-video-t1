@@ -19,7 +19,7 @@ If the upstream is another New API gateway, choose the New API (60) channel type
 | `doubao-seedance-2-0-260128` | 480p, 720p, 1080p, 4k | 15 s | yes |
 | `doubao-seedance-2-0-fast-260128` | 480p, 720p | 15 s | yes |
 | `doubao-seedance-2-0-mini-260615` | 480p, 720p | 15 s | yes |
-| `doubao-seedance-2-5-260628` | 480p, 720p, 1080p | 30 s | yes |
+| `doubao-seedance-2-5-260628` | 480p, 720p, 1080p, 4k | 30 s | yes |
 | `doubao-seedance-2-5-flash-261115` | 480p, 720p | 30 s | yes |
 | `ais-seedance-video-test` | 480p, 720p, 1080p, 4k | 30 s | yes |
 
@@ -36,7 +36,7 @@ The plugin also declares the `openai_responses` protocol with streaming, synchro
 
 ## Billing
 
-`tokens` is the billable quantity. Unless the upstream reports its own usage when the task completes, the plugin estimates it as `seconds × width × height × 24 / 1024` at the chosen resolution, for example 108,000 tokens for a 5-second 720p video.
+`tokens` is the billable quantity. Unless the upstream reports its own usage when the task completes, the plugin estimates it as `seconds × width × height × 24 / 1024` at the chosen resolution, for example 108,000 tokens for a 5-second 720p video and 972,000 tokens for a 5-second 4k video.
 
 When the request carries a reference video, the plugin adds the model's longest duration to the estimated seconds, so the input video is billed in the same `tokens` quantity. For a 2.5 model that is 5 s of output plus 30 s of input, or 756,000 tokens at 720p.
 
@@ -51,7 +51,7 @@ Set a price per model for every resolution and video-input combination the model
     curl https://gateway.example.com/api/v3/contents/generations/tasks \
       -H "Authorization: Bearer sk-..." \
       -H "Content-Type: application/json" \
-      -d '{"model": "doubao-seedance-2-5-260628", "content": [{"type": "text", "text": "A cat on a windowsill at sunrise"}]}'
+      -d '{"model": "doubao-seedance-2-5-260628", "resolution": "4k", "content": [{"type": "text", "text": "A cat on a windowsill at sunrise"}]}'
 
 Then poll the returned task id:
 

@@ -2,7 +2,7 @@ const VIDEO_MODELS = {
     "doubao-seedance-2-0-260128": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 15, videoInput: true },
     "doubao-seedance-2-0-fast-260128": { resolutions: ["480p", "720p"], maxDuration: 15, videoInput: true },
     "doubao-seedance-2-0-mini-260615": { resolutions: ["480p", "720p"], maxDuration: 15, videoInput: true },
-    "doubao-seedance-2-5-260628": { resolutions: ["480p", "720p", "1080p"], maxDuration: 30, videoInput: true },
+    "doubao-seedance-2-5-260628": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 30, videoInput: true },
     "doubao-seedance-2-5-flash-261115": { resolutions: ["480p", "720p"], maxDuration: 30, videoInput: true },
     "ais-seedance-video-test": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 30, videoInput: true },
 };
@@ -78,7 +78,7 @@ export const meta = {
         en: "EchoStack Seedance video generation T1",
         zh: "EchoStack 火山引擎豆包 Seedance 视频生成"
     },
-    version: "1.3.0",
+    version: "1.4.0",
     author: {
         name: "多栈科技"
     },
@@ -409,7 +409,8 @@ export const meta = {
                     enum: [
                         "480p",
                         "720p",
-                        "1080p"
+                        "1080p",
+                        "4k"
                     ],
                     enumLabels: {
                         "480p": {
@@ -423,6 +424,10 @@ export const meta = {
                         "1080p": {
                             en: "1080p",
                             zh: "1080p"
+                        },
+                        "4k": {
+                            en: "4k",
+                            zh: "4k"
                         }
                     },
                     description: {
@@ -473,6 +478,14 @@ export const meta = {
                     facts: {
                         tokens: 243000,
                         resolution: "1080p",
+                        video_input: "none"
+                    }
+                },
+                {
+                    label: "4k · 5s",
+                    facts: {
+                        tokens: 972000,
+                        resolution: "4k",
                         video_input: "none"
                     }
                 },

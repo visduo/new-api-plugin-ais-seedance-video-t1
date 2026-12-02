@@ -18,7 +18,7 @@ locale: zh-CN
 | `doubao-seedance-2-0-260128` | 480p、720p、1080p、4k | 15 秒 | 支持 |
 | `doubao-seedance-2-0-fast-260128` | 480p、720p | 15 秒 | 支持 |
 | `doubao-seedance-2-0-mini-260615` | 480p、720p | 15 秒 | 支持 |
-| `doubao-seedance-2-5-260628` | 480p、720p、1080p | 30 秒 | 支持 |
+| `doubao-seedance-2-5-260628` | 480p、720p、1080p、4k | 30 秒 | 支持 |
 | `doubao-seedance-2-5-flash-261115` | 480p、720p | 30 秒 | 支持 |
 | `ais-seedance-video-test` | 480p、720p、1080p、4k | 30 秒 | 支持 |
 
@@ -35,7 +35,7 @@ locale: zh-CN
 
 ## 计费
 
-计费数量字段为 `tokens`。上游在任务完成时返回用量时以该用量为准；否则插件按所选分辨率以 `时长 × 宽 × 高 × 24 / 1024` 估算，例如 5 秒 720p 视频为 108,000 tokens。
+计费数量字段为 `tokens`。上游在任务完成时返回用量时以该用量为准；否则插件按所选分辨率以 `时长 × 宽 × 高 × 24 / 1024` 估算，例如 5 秒 720p 视频为 108,000 tokens，5 秒 4k 视频为 972,000 tokens。
 
 请求携带参考视频时，插件会把模型的最长时长加到估算秒数上，输入视频同样计入 `tokens`。以 2.5 系列模型为例，5 秒输出加 30 秒输入，720p 为 756,000 tokens。
 
@@ -50,7 +50,7 @@ locale: zh-CN
     curl https://gateway.example.com/api/v3/contents/generations/tasks \
       -H "Authorization: Bearer sk-..." \
       -H "Content-Type: application/json" \
-      -d '{"model": "doubao-seedance-2-5-260628", "content": [{"type": "text", "text": "清晨窗台上的一只猫"}]}'
+      -d '{"model": "doubao-seedance-2-5-260628", "resolution": "4k", "content": [{"type": "text", "text": "清晨窗台上的一只猫"}]}'
 
 再用返回的任务 ID 轮询状态：
 
