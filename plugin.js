@@ -78,7 +78,7 @@ export const meta = {
         en: "EchoStack Seedance video generation T1",
         zh: "EchoStack 火山引擎豆包 Seedance 视频生成"
     },
-    version: "1.4.0",
+    version: "1.4.1",
     author: {
         name: "多栈科技"
     },

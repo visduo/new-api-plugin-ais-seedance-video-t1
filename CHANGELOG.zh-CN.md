@@ -1,12 +1,12 @@
 ---
 changelogVersion: 1
 plugin: "visduo_ais-seedance-video-t1"
-version: "1.4.0"
+version: "1.4.1"
 locale: "zh-CN"
 ---
 # Changelog
 
-## [1.4.0]
+## [1.4.1]
 
 ### Added
 
