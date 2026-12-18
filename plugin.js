@@ -4,6 +4,8 @@ const VIDEO_MODELS = {
     "doubao-seedance-2-0-mini-260615": { resolutions: ["480p", "720p"], maxDuration: 15, videoInput: true },
     "doubao-seedance-2-5-260628": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 30, videoInput: true },
     "doubao-seedance-2-5-flash-261115": { resolutions: ["480p", "720p"], maxDuration: 30, videoInput: true },
+    "doubao-seedance-2-6-261215": { resolutions: ["720p", "1080p", "4k"], maxDuration: 30, videoInput: true },
+    "doubao-seedance-2-6-flash-261215": { resolutions: ["720p", "1080p"], maxDuration: 30, videoInput: true },
     "ais-seedance-video-test": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 30, videoInput: true },
 };
 const SEEDANCE_RESOLUTIONS = ["480p", "720p", "1080p", "4k"];
@@ -78,7 +80,7 @@ export const meta = {
         en: "EchoStack Seedance video generation T1",
         zh: "EchoStack 火山引擎豆包 Seedance 视频生成"
     },
-    version: "1.4.1",
+    version: "1.5.0",
     author: {
         name: "多栈科技"
     },
@@ -89,6 +91,8 @@ export const meta = {
         "doubao-seedance-2-0-mini-260615",
         "doubao-seedance-2-5-260628",
         "doubao-seedance-2-5-flash-261115",
+        "doubao-seedance-2-6-261215",
+        "doubao-seedance-2-6-flash-261215",
         "ais-seedance-video-test"
     ],
     fetchMode: "per_task",
@@ -501,6 +505,181 @@ export const meta = {
         },
         {
             models: [
+                "doubao-seedance-2-6-261215"
+            ],
+            schema: {
+                tokens: {
+                    type: "number",
+                    unit: "token",
+                    description: {
+                        en: "Billing token unit price",
+                        zh: "计费 Token 单价"
+                    }
+                },
+                resolution: {
+                    enum: [
+                        "720p",
+                        "1080p",
+                        "4k"
+                    ],
+                    enumLabels: {
+                        "720p": {
+                            en: "720p",
+                            zh: "720p"
+                        },
+                        "1080p": {
+                            en: "1080p",
+                            zh: "1080p"
+                        },
+                        "4k": {
+                            en: "4k",
+                            zh: "4k"
+                        }
+                    },
+                    description: {
+                        en: "Output video resolution",
+                        zh: "输出视频分辨率"
+                    }
+                },
+                video_input: {
+                    enum: [
+                        "none",
+                        "video"
+                    ],
+                    enumLabels: {
+                        none: {
+                            en: "No reference video",
+                            zh: "无参考视频"
+                        },
+                        video: {
+                            en: "With reference video",
+                            zh: "有参考视频"
+                        }
+                    },
+                    description: {
+                        en: "Reference video input",
+                        zh: "参考视频输入"
+                    }
+                }
+            },
+            examples: [
+                {
+                    label: "720p · 5s",
+                    facts: {
+                        tokens: 108000,
+                        resolution: "720p",
+                        video_input: "none"
+                    }
+                },
+                {
+                    label: "1080p · 5s",
+                    facts: {
+                        tokens: 243000,
+                        resolution: "1080p",
+                        video_input: "none"
+                    }
+                },
+                {
+                    label: "4k · 5s",
+                    facts: {
+                        tokens: 972000,
+                        resolution: "4k",
+                        video_input: "none"
+                    }
+                },
+                {
+                    label: "720p · 5s (+30s 输入视频)",
+                    facts: {
+                        tokens: 756000,
+                        resolution: "720p",
+                        video_input: "video"
+                    }
+                }
+            ]
+        },
+        {
+            models: [
+                "doubao-seedance-2-6-flash-261215"
+            ],
+            schema: {
+                tokens: {
+                    type: "number",
+                    unit: "token",
+                    description: {
+                        en: "Billing token unit price",
+                        zh: "计费 Token 单价"
+                    }
+                },
+                resolution: {
+                    enum: [
+                        "720p",
+                        "1080p"
+                    ],
+                    enumLabels: {
+                        "720p": {
+                            en: "720p",
+                            zh: "720p"
+                        },
+                        "1080p": {
+                            en: "1080p",
+                            zh: "1080p"
+                        }
+                    },
+                    description: {
+                        en: "Output video resolution",
+                        zh: "输出视频分辨率"
+                    }
+                },
+                video_input: {
+                    enum: [
+                        "none",
+                        "video"
+                    ],
+                    enumLabels: {
+                        none: {
+                            en: "No reference video",
+                            zh: "无参考视频"
+                        },
+                        video: {
+                            en: "With reference video",
+                            zh: "有参考视频"
+                        }
+                    },
+                    description: {
+                        en: "Reference video input",
+                        zh: "参考视频输入"
+                    }
+                }
+            },
+            examples: [
+                {
+                    label: "720p · 5s",
+                    facts: {
+                        tokens: 108000,
+                        resolution: "720p",
+                        video_input: "none"
+                    }
+                },
+                {
+                    label: "1080p · 5s",
+                    facts: {
+                        tokens: 243000,
+                        resolution: "1080p",
+                        video_input: "none"
+                    }
+                },
+                {
+                    label: "720p · 5s (+30s 输入视频)",
+                    facts: {
+                        tokens: 756000,
+                        resolution: "720p",
+                        video_input: "video"
+                    }
+                }
+            ]
+        },
+        {
+            models: [
                 "ais-seedance-video-test"
             ],
             schema: {
@@ -639,6 +818,8 @@ export const meta = {
                 "doubao-seedance-2-0-mini-260615",
                 "doubao-seedance-2-5-260628",
                 "doubao-seedance-2-5-flash-261115",
+                "doubao-seedance-2-6-261215",
+                "doubao-seedance-2-6-flash-261215",
                 "ais-seedance-video-test"
             ]
         }
@@ -651,6 +832,18 @@ function trimmed(value) {
 
 function apiRoot(ctx) {
     return ctx.baseUrl;
+}
+
+function usesDraftMode(ctx, body) {
+    const models = [ctx && ctx.upstreamModel, ctx && ctx.model, body && body.model].map(trimmed);
+    if (!models.includes("doubao-seedance-2-6-261215") && !models.includes("doubao-seedance-2-6-flash-261215")) return false;
+    if (body && body.draft === true) return true;
+    if (body && body.metadata && body.metadata.draft === true) return true;
+    return draftTaskIds(body && body.content).length > 0 || draftTaskIds(body && body.metadata && body.metadata.content).length > 0;
+}
+
+function rejectDraftFor26(ctx, body) {
+    if (usesDraftMode(ctx, body)) throw new Error("draft mode and draft_task are not supported by Seedance 2.6 models");
 }
 
 function draftTaskIds(content) {
@@ -802,6 +995,7 @@ export const native = {
         if (body.callback_url !== undefined && body.callback_url !== null) throw new Error("callback_url is not supported; query the task instead");
         if (body.content !== undefined && !Array.isArray(body.content)) throw new Error("content must be an array");
         if (!(body.content || []).some((item) => item && typeof item === "object" && !Array.isArray(item))) throw new Error("content is required");
+        rejectDraftFor26(ctx, body);
         const hasReference = body.content.some((item) => item && typeof item === "object" && item.type !== "text");
         const intent = { kind: "submit", model: model, action: hasReference ? "image_to_video" : "text_to_video", requestBody: { model: model, vendorBody: body } };
         const originTaskIds = draftTaskIds(body.content);
@@ -832,6 +1026,7 @@ export function buildSubmitRequest(ctx) {
     const req = ctx.requestBody;
     videoResolution(ctx);
     if (req.vendorBody) {
+        rejectDraftFor26(ctx, req.vendorBody);
         const sent = Object.assign({}, req.vendorBody, { model: ctx.upstreamModel || req.vendorBody.model });
         sent.content = rewriteDraftTaskContent(sent.content, ctx.originTasks);
         return {
@@ -845,6 +1040,7 @@ export function buildSubmitRequest(ctx) {
     }
     const metadata = req.metadata || {};
     const body = Object.assign({ model: req.model || "", content: [] }, metadata);
+    rejectDraftFor26(ctx, body);
     const imageContent = [];
     const images = Array.isArray(req.images) ? req.images : [];
     for (const url of images) imageContent.push({ type: "image_url", image_url: { url: url } });
@@ -993,6 +1189,7 @@ export const protocols = {
             const metadata = Object.assign({}, req.metadata || {});
             if (Object.prototype.hasOwnProperty.call(req, "resolution")) metadata.resolution = req.resolution;
             else if (req.size && !metadata.resolution) metadata.resolution = normalizeResolution(req.size);
+            rejectDraftFor26({ model: model, upstreamModel: ctx.upstreamModel }, { draft: metadata.draft, content: metadata.content });
             const requestBody = { model: model, prompt: prompt, metadata: metadata };
             if (images.length) requestBody.images = images;
             if (Object.prototype.hasOwnProperty.call(req, "seconds")) requestBody.seconds = req.seconds;
@@ -1072,6 +1269,7 @@ protocols.openai_video = {
             const seconds = req.seconds === undefined ? req.duration : req.seconds;
             if (seconds !== undefined && Number(seconds) !== -1 && (!Number.isFinite(Number(seconds)) || Number(seconds) <= 0 || Number(seconds) > 3600))
                 throw new Error("seconds must be -1 or between 1 and 3600");
+            rejectDraftFor26({ model: ctx.model, upstreamModel: ctx.upstreamModel }, req);
             const requestBody = Object.assign({}, req, { model: ctx.model });
             delete requestBody.vendorBody;
             if (seconds !== undefined) requestBody.seconds = seconds;
@@ -1108,6 +1306,7 @@ protocols.openai_video = {
         const seconds = req.seconds === undefined ? req.duration : req.seconds;
         if (seconds !== undefined && Number(seconds) !== -1 && (!Number.isFinite(Number(seconds)) || Number(seconds) <= 0 || Number(seconds) > 3600))
             throw new Error("seconds must be -1 or between 1 and 3600");
+        rejectDraftFor26({ model: ctx.model, upstreamModel: ctx.upstreamModel }, req);
         delete req.vendorBody;
         return {
             kind: "submit",

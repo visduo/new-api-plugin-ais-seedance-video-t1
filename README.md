@@ -21,9 +21,11 @@ If the upstream is another New API gateway, choose the New API (60) channel type
 | `doubao-seedance-2-0-mini-260615` | 480p, 720p | 15 s | yes |
 | `doubao-seedance-2-5-260628` | 480p, 720p, 1080p, 4k | 30 s | yes |
 | `doubao-seedance-2-5-flash-261115` | 480p, 720p | 30 s | yes |
+| `doubao-seedance-2-6-261215` | 720p, 1080p, 4k | 30 s | yes |
+| `doubao-seedance-2-6-flash-261215` | 720p, 1080p | 30 s | yes |
 | `ais-seedance-video-test` | 480p, 720p, 1080p, 4k | 30 s | yes |
 
-When a request omits the duration, the plugin bills the duration shown in the table. Send `-1` as `seconds` to ask the upstream for an automatic duration.
+When a request omits the duration, the plugin bills the duration shown in the table. Send `-1` as `seconds` to ask the upstream for an automatic duration. Seedance 2.6 models do not support 480p, `draft` preview mode, or `draft_task` references.
 
 ## Endpoints
 

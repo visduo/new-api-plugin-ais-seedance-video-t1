@@ -20,9 +20,11 @@ locale: zh-CN
 | `doubao-seedance-2-0-mini-260615` | 480p、720p | 15 秒 | 支持 |
 | `doubao-seedance-2-5-260628` | 480p、720p、1080p、4k | 30 秒 | 支持 |
 | `doubao-seedance-2-5-flash-261115` | 480p、720p | 30 秒 | 支持 |
+| `doubao-seedance-2-6-261215` | 720p、1080p、4k | 30 秒 | 支持 |
+| `doubao-seedance-2-6-flash-261215` | 720p、1080p | 30 秒 | 支持 |
 | `ais-seedance-video-test` | 480p、720p、1080p、4k | 30 秒 | 支持 |
 
-请求未指定时长时，插件按表中的时长计费。`seconds` 传 `-1` 表示由上游自动决定时长。
+请求未指定时长时，插件按表中的时长计费。`seconds` 传 `-1` 表示由上游自动决定时长。Seedance 2.6 系列不支持 480p，也不支持 `draft` 样片模式或 `draft_task` 引用。
 
 ## 接口
 
